@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UniPortal – Student Login</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ==================== LOGIN PAGE ==================== -->
+  <div id="loginPage" class="page active">
+    <div class="login-split">
+
+      <!-- Left Panel -->
+      <div class="login-brand">
+        <div class="brand-inner">
+          <div class="logo-mark">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+              <rect width="44" height="44" rx="12" fill="#1a4fc4"/>
+              <path d="M22 8L36 15V22C36 30.284 29.732 37.09 22 38C14.268 37.09 8 30.284 8 22V15L22 8Z" fill="white" fill-opacity="0.15" stroke="white" stroke-width="1.5"/>
+              <path d="M15 22L20 27L29 18" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h1 class="brand-name">UniPortal</h1>
+          <p class="brand-tagline">Sunrise University · Student Information System</p>
+
+          <div class="brand-features">
+            <div class="feature-item">
+              <span class="feature-icon">📋</span>
+              <span>Academic records &amp; results</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">📅</span>
+              <span>Timetable &amp; attendance</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">💳</span>
+              <span>Fee payment &amp; receipts</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">📢</span>
+              <span>Notices &amp; circulars</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel – Login Form -->
+      <div class="login-form-panel">
+        <div class="login-box">
+          <h2 class="form-title">Welcome back</h2>
+          <p class="form-subtitle">Sign in with your university credentials</p>
+
+          <div id="loginError" class="alert alert-error hidden">
+            Incorrect email or password. Please try again.
+          </div>
+
+          <div class="field-group">
+            <label for="emailInput">University Email</label>
+            <input
+              type="email"
+              id="emailInput"
+              placeholder="rollno@sunriseuniv.edu.in"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="passwordInput">Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="passwordInput"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+              <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">
+                <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" />
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button class="btn-login" id="loginBtn" onclick="handleLogin()">
+            <span id="loginBtnText">Sign In</span>
+            <span id="loginSpinner" class="spinner hidden"></span>
+          </button>
+
+          <p class="help-text">Need help? Contact <a href="mailto:itsupport@sunriseuniv.edu.in">IT Support</a></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD PAGE ==================== -->
+  <div id="dashboardPage" class="page hidden">
+
+    <!-- Top Navbar -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <div class="logo-mark small">
+          <svg width="28" height="28" viewBox="0 0 44 44" fill="none">
+            <rect width="44" height="44" rx="12" fill="#1a4fc4"/>
+            <path d="M22 8L36 15V22C36 30.284 29.732 37.09 22 38C14.268 37.09 8 30.284 8 22V15L22 8Z" fill="white" fill-opacity="0.15" stroke="white" stroke-width="1.5"/>
+            <path d="M15 22L20 27L29 18" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="nav-brand">UniPortal</span>
+      </div>
+      <div class="nav-right">
+        <span class="nav-semester">Semester V · 2025–26</span>
+        <div class="nav-avatar" id="navAvatar">AK</div>
+        <button class="btn-logout" onclick="handleLogout()">Sign Out</button>
+      </div>
+    </nav>
+
+    <div class="dashboard-layout">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-section="overview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            Overview
+          </a>
+          <a href="#" class="nav-item" data-section="academics">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Academics
+          </a>
+          <a href="#" class="nav-item" data-section="attendance">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Attendance
+          </a>
+          <a href="#" class="nav-item" data-section="fees">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6"/></svg>
+            Fee Status
+          </a>
+          <a href="#" class="nav-item" data-section="timetable">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Timetable
+          </a>
+          <a href="#" class="nav-item" data-section="notices">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            Notices
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+
+        <!-- OVERVIEW SECTION -->
+        <section id="section-overview" class="section active">
+
+          <!-- Student Profile Card -->
+          <div class="profile-hero">
+            <div class="profile-avatar-lg" id="profileAvatarLg">AK</div>
+            <div class="profile-info">
+              <h2 class="student-name" id="studentName">Arjun Kumar</h2>
+              <p class="student-email" id="studentEmail">22cs101@sunriseuniv.edu.in</p>
+              <div class="profile-badges">
+                <span class="badge badge-branch" id="badgeBranch">CSE</span>
+                <span class="badge badge-section" id="badgeSection">Section A</span>
+                <span class="badge badge-year">3rd Year</span>
+              </div>
+            </div>
+            <div class="profile-meta">
+              <div class="meta-item">
+                <span class="meta-label">Roll Number</span>
+                <span class="meta-value" id="metaRoll">22CS101</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Reg. Number</span>
+                <span class="meta-value" id="metaReg">SU2022CS0101</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">CGPA</span>
+                <span class="meta-value highlight" id="metaCgpa">8.74</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon blue">📋</div>
+              <div>
+                <div class="stat-value">8.74</div>
+                <div class="stat-label">Current CGPA</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green">✅</div>
+              <div>
+                <div class="stat-value">87%</div>
+                <div class="stat-label">Attendance</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon yellow">💳</div>
+              <div>
+                <div class="stat-value">Paid</div>
+                <div class="stat-label">Fee Status</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon purple">📢</div>
+              <div>
+                <div class="stat-value">3</div>
+                <div class="stat-label">New Notices</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Details -->
+          <div class="card">
+            <div class="card-header">Personal &amp; Academic Details</div>
+            <div class="details-grid" id="detailsGrid">
+              <div class="detail-row"><span class="detail-label">Full Name</span><span class="detail-value" id="dName">Arjun Kumar</span></div>
+              <div class="detail-row"><span class="detail-label">Roll Number</span><span class="detail-value" id="dRoll">22CS101</span></div>
+              <div class="detail-row"><span class="detail-label">Registration No.</span><span class="detail-value">SU2022CS0101</span></div>
+              <div class="detail-row"><span class="detail-label">Branch</span><span class="detail-value" id="dBranch">Computer Science &amp; Engineering</span></div>
+              <div class="detail-row"><span class="detail-label">Section</span><span class="detail-value" id="dSection">A</span></div>
+              <div class="detail-row"><span class="detail-label">Year</span><span class="detail-value">3rd Year (2024–25)</span></div>
+              <div class="detail-row"><span class="detail-label">Semester</span><span class="detail-value">V</span></div>
+              <div class="detail-row"><span class="detail-label">Date of Birth</span><span class="detail-value">12 March 2004</span></div>
+              <div class="detail-row"><span class="detail-label">Mobile</span><span class="detail-value">+91 98765 43210</span></div>
+              <div class="detail-row"><span class="detail-label">University Email</span><span class="detail-value" id="dEmail">22cs101@sunriseuniv.edu.in</span></div>
+              <div class="detail-row"><span class="detail-label">Hostel</span><span class="detail-value">Ashoka Block, Room 214</span></div>
+              <div class="detail-row"><span class="detail-label">Advisor</span><span class="detail-value">Dr. P. Ramaiah</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACADEMICS SECTION -->
+        <section id="section-academics" class="section hidden">
+          <div class="card">
+            <div class="card-header">Semester V – Result Summary</div>
+            <table class="data-table">
+              <thead>
+                <tr><th>Subject Code</th><th>Subject Name</th><th>Credits</th><th>Internal</th><th>External</th><th>Grade</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>CS501</td><td>Theory of Computation</td><td>4</td><td>38</td><td>58</td><td><span class="grade-badge A">A</span></td></tr>
+                <tr><td>CS502</td><td>Database Management Systems</td><td>4</td><td>40</td><td>60</td><td><span class="grade-badge O">O</span></td></tr>
+                <tr><td>CS503</td><td>Operating Systems</td><td>4</td><td>35</td><td>52</td><td><span class="grade-badge B">B+</span></td></tr>
+                <tr><td>CS504</td><td>Computer Networks</td><td>3</td><td>37</td><td>55</td><td><span class="grade-badge A">A</span></td></tr>
+                <tr><td>CS505</td><td>Software Engineering</td><td>3</td><td>39</td><td>57</td><td><span class="grade-badge A">A+</span></td></tr>
+                <tr><td>CS506</td><td>Web Technologies Lab</td><td>2</td><td>48</td><td>—</td><td><span class="grade-badge O">O</span></td></tr>
+              </tbody>
+            </table>
+            <div class="sgpa-row">Semester GPA (SGPA): <strong>8.92</strong> &nbsp;|&nbsp; Cumulative GPA (CGPA): <strong>8.74</strong></div>
+          </div>
+        </section>
+
+        <!-- ATTENDANCE SECTION -->
+        <section id="section-attendance" class="section hidden">
+          <div class="card">
+            <div class="card-header">Attendance – Semester V</div>
+            <table class="data-table">
+              <thead>
+                <tr><th>Subject</th><th>Held</th><th>Attended</th><th>%</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Theory of Computation</td><td>52</td><td>48</td><td>92%</td><td><span class="status-badge ok">Safe</span></td></tr>
+                <tr><td>Database Management</td><td>50</td><td>45</td><td>90%</td><td><span class="status-badge ok">Safe</span></td></tr>
+                <tr><td>Operating Systems</td><td>54</td><td>44</td><td>81%</td><td><span class="status-badge ok">Safe</span></td></tr>
+                <tr><td>Computer Networks</td><td>40</td><td>32</td><td>80%</td><td><span class="status-badge warn">Watch</span></td></tr>
+                <tr><td>Software Engineering</td><td>38</td><td>28</td><td>74%</td><td><span class="status-badge danger">Low</span></td></tr>
+                <tr><td>Web Technologies Lab</td><td>24</td><td>22</td><td>92%</td><td><span class="status-badge ok">Safe</span></td></tr>
+              </tbody>
+            </table>
+            <p class="note">⚠ Minimum required attendance: 75%. Students below 75% are not eligible to appear in end-semester exams.</p>
+          </div>
+        </section>
+
+        <!-- FEE STATUS SECTION -->
+        <section id="section-fees" class="section hidden">
+          <div class="card">
+            <div class="card-header">Fee Payment Status – 2024–25</div>
+            <table class="data-table">
+              <thead>
+                <tr><th>Description</th><th>Amount (₹)</th><th>Due Date</th><th>Paid On</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Tuition Fee – Sem V</td><td>45,000</td><td>01 Aug 2024</td><td>28 Jul 2024</td><td><span class="status-badge ok">Paid</span></td></tr>
+                <tr><td>Hostel Fee – 2024–25</td><td>30,000</td><td>15 Jul 2024</td><td>12 Jul 2024</td><td><span class="status-badge ok">Paid</span></td></tr>
+                <tr><td>Exam Fee – Sem V</td><td>1,500</td><td>01 Nov 2024</td><td>30 Oct 2024</td><td><span class="status-badge ok">Paid</span></td></tr>
+                <tr><td>Tuition Fee – Sem VI</td><td>45,000</td><td>01 Jan 2025</td><td>—</td><td><span class="status-badge warn">Pending</span></td></tr>
+              </tbody>
+            </table>
+            <div class="fee-summary">
+              <div>Total Paid: <strong>₹76,500</strong></div>
+              <div>Pending: <strong>₹45,000</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TIMETABLE SECTION -->
+        <section id="section-timetable" class="section hidden">
+          <div class="card">
+            <div class="card-header">Weekly Timetable – Sem V, Section A</div>
+            <div class="timetable-scroll">
+              <table class="data-table timetable">
+                <thead>
+                  <tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="time-cell">9:00–10:00</td><td>TOC</td><td>DBMS</td><td>OS</td><td>CN</td><td>SE</td></tr>
+                  <tr><td class="time-cell">10:00–11:00</td><td>DBMS</td><td>TOC</td><td>CN</td><td>SE</td><td>OS</td></tr>
+                  <tr><td class="time-cell">11:15–12:15</td><td>OS</td><td>CN</td><td>SE</td><td>DBMS</td><td>TOC</td></tr>
+                  <tr><td class="time-cell">12:15–1:15</td><td>CN</td><td>SE</td><td>DBMS</td><td>TOC</td><td>Lab</td></tr>
+                  <tr><td class="time-cell">2:00–4:00</td><td>—</td><td>Web Lab</td><td>—</td><td>Web Lab</td><td>Lab</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- NOTICES SECTION -->
+        <section id="section-notices" class="section hidden">
+          <div class="card">
+            <div class="card-header">Notices &amp; Circulars</div>
+            <div class="notices-list">
+              <div class="notice-item new">
+                <div class="notice-date">10 Jun 2025</div>
+                <div class="notice-body">
+                  <span class="notice-badge">Exam</span>
+                  <strong>End Semester Examination Schedule – Sem V Published</strong>
+                  <p>The timetable for Semester V end-semester examinations has been released. Exams begin 20 June 2025. Download the detailed schedule from the Examination Cell portal.</p>
+                </div>
+              </div>
+              <div class="notice-item new">
+                <div class="notice-date">07 Jun 2025</div>
+                <div class="notice-body">
+                  <span class="notice-badge fee">Fee</span>
+                  <strong>Semester VI Fee Payment Deadline – 30 June 2025</strong>
+                  <p>Students are reminded to clear their Semester VI tuition fee before 30 June 2025 to avoid a late fine of ₹500 per week.</p>
+                </div>
+              </div>
+              <div class="notice-item new">
+                <div class="notice-date">05 Jun 2025</div>
+                <div class="notice-body">
+                  <span class="notice-badge event">Event</span>
+                  <strong>TechFest 2025 – Registrations Open</strong>
+                  <p>Annual inter-college technical festival TechFest 2025 is scheduled for 25–27 July. Register via the Student Activities portal before 15 June.</p>
+                </div>
+              </div>
+              <div class="notice-item">
+                <div class="notice-date">01 Jun 2025</div>
+                <div class="notice-body">
+                  <span class="notice-badge general">General</span>
+                  <strong>Library Working Hours Extended for Exam Season</strong>
+                  <p>The central library will remain open until 11 PM from 10 June to 5 July 2025 to support students preparing for end-semester exams.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
